@@ -1,0 +1,163 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ author.username }} - Details{% endblock %}
+
+{% block body %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .details-container {
+        max-width: 600px;
+        width: 100%;
+        background: white;
+        border-radius: 30px;
+        padding: 50px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .details-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 8px;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .back-btn {
+        position: absolute;
+        top: 30px;
+        left: 30px;
+        background: #f0f0f0;
+        color: #667eea;
+        padding: 10px 20px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background 0.3s ease;
+    }
+
+    .back-btn:hover {
+        background: #e0e0e0;
+    }
+
+    .author-image-large {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 40px auto 30px;
+        display: block;
+        border: 8px solid #f0f0f0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .author-name {
+        text-align: center;
+        color: #333;
+        font-size: 2.5em;
+        font-weight: bold;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .info-card {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        transition: transform 0.3s ease;
+    }
+
+    .info-card:hover {
+        transform: translateX(10px);
+    }
+
+    .info-label {
+        color: #667eea;
+        font-weight: bold;
+        font-size: 0.9em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
+    }
+
+    .info-value {
+        color: #333;
+        font-size: 1.2em;
+        word-break: break-word;
+    }
+
+    .books-highlight {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-align: center;
+        padding: 25px;
+        border-radius: 20px;
+        margin-top: 30px;
+        font-size: 1.3em;
+        font-weight: bold;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    .icon {
+        margin-right: 10px;
+    }
+
+    @media (max-width: 768px) {
+        .details-container {
+            padding: 30px 20px;
+        }
+
+        .author-name {
+            font-size: 2em;
+        }
+
+        .back-btn {
+            top: 15px;
+            left: 15px;
+            padding: 8px 15px;
+            font-size: 0.9em;
+        }
+    }
+</style>
+
+<div class="details-container">
+    <a href="/list" class="back-btn">← Retour</a>
+    
+    <img src="{{ author.picture }}" alt="{{ author.username }}" class="author-image-large" onerror="this.src='https://via.placeholder.com/200'">
+    
+    <h1 class="author-name">{{ author.username }}</h1>
+    
+    <div class="info-card">
+        <div class="info-label"><span class="icon">✉️</span>Email</div>
+        <div class="info-value">{{ author.email }}</div>
+    </div>
+    
+    <div class="books-highlight">
+        <span class="icon">📚</span>
+        {{ author.nb_books }} livre(s) publié(s)
+    </div>
+</div>
+{% endblock %}
